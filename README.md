@@ -65,8 +65,8 @@ Each [Visit](WorksWithoutSignal/Models/Visit.swift) doubles as a queue entry. [S
 
 The list shows today’s visits, newest first. The queue spans all days. Retries wait 15, 30 and then at most 60 seconds while active. The app checks overdue work on foregrounding. Retries pause while the app is terminated.
 
-**Synced** means the stub accepted the attempt. Nothing is uploaded. A real endpoint should use the visit UUID as an idempotency key so a lost response can’t cause a duplicate.
+**Synced** means the stub accepted the attempt. Nothing is uploaded.
 
 ## What I’d improve next
 
-During manual testing, I tapped **Retry Now** because I couldn’t tell the app would retry automatically. I’d show **Saved on this device · Retrying in 15s** with a countdown beside the button. That way, an agent knows it’s safe to move on to the next shop.
+I’d replace the simulated endpoint with a production API that uses each visit’s UUID as an idempotency key. If the connection drops after the server saves a visit but before the phone receives confirmation, the app can retry with the same UUID without creating a duplicate.
