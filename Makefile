@@ -16,4 +16,4 @@ run:
 	xcrun simctl launch --terminate-running-process $(DEVICE) org.example.WorksWithoutSignal
 
 test:
-	$(BUILD) -parallel-testing-enabled NO test
+	$(BUILD) -parallel-testing-enabled NO $(TEST_FLAGS) test
