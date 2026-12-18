@@ -1,0 +1,280 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	objectVersion = 77;
+	objects = {
+		000000000000000000000001 = {
+			isa = PBXProject;
+			buildConfigurationList = 000000000000000000000004;
+			compatibilityVersion = "Xcode 16.0";
+			developmentRegion = en;
+			knownRegions = (en, Base);
+			mainGroup = 000000000000000000000002;
+			productRefGroup = 000000000000000000000003;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (00000000000000000000000A, 000000000000000000000014, 00000000000000000000001E);
+		};
+		000000000000000000000002 = {
+			isa = PBXGroup;
+			children = (00000000000000000000000B, 000000000000000000000015, 00000000000000000000001F, 000000000000000000000003);
+			sourceTree = "<group>";
+		};
+		000000000000000000000003 = {
+			isa = PBXGroup;
+			children = (00000000000000000000000C, 000000000000000000000016, 000000000000000000000020);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		000000000000000000000004 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (000000000000000000000005, 000000000000000000000006);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000005 = {
+			isa = XCBuildConfiguration;
+			buildSettings = { SDKROOT = iphoneos;
+			IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+			SWIFT_VERSION = 5.0;
+			CLANG_ENABLE_MODULES = YES;
+			TARGETED_DEVICE_FAMILY = 1;
+			ENABLE_TESTABILITY = YES;
+			SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			ONLY_ACTIVE_ARCH = YES;
+			};
+			name = Debug;
+		};
+		000000000000000000000006 = {
+			isa = XCBuildConfiguration;
+			buildSettings = { SDKROOT = iphoneos;
+			IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+			SWIFT_VERSION = 5.0;
+			CLANG_ENABLE_MODULES = YES;
+			TARGETED_DEVICE_FAMILY = 1;
+			SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		00000000000000000000000A = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000010;
+			buildPhases = (00000000000000000000000D, 00000000000000000000000E, 00000000000000000000000F);
+			dependencies = ();
+			fileSystemSynchronizedGroups = (00000000000000000000000B);
+			name = WorksWithoutSignal;
+			productName = WorksWithoutSignal;
+			productReference = 00000000000000000000000C;
+			productType = "com.apple.product-type.application";
+		};
+		00000000000000000000000B = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = WorksWithoutSignal;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000C = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			path = WorksWithoutSignal.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		00000000000000000000000D = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000000E = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000000F = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000010 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (000000000000000000000011, 000000000000000000000012);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000011 = {
+			isa = XCBuildConfiguration;
+			buildSettings = { GENERATE_INFOPLIST_FILE = YES;
+			PRODUCT_BUNDLE_IDENTIFIER = org.example.WorksWithoutSignal;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			CURRENT_PROJECT_VERSION = 1;
+			MARKETING_VERSION = 1.0;
+			INFOPLIST_KEY_CFBundleDisplayName = "Visit Log";
+			INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+			INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+			};
+			name = Debug;
+		};
+		000000000000000000000012 = {
+			isa = XCBuildConfiguration;
+			buildSettings = { GENERATE_INFOPLIST_FILE = YES;
+			PRODUCT_BUNDLE_IDENTIFIER = org.example.WorksWithoutSignal;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			CURRENT_PROJECT_VERSION = 1;
+			MARKETING_VERSION = 1.0;
+			INFOPLIST_KEY_CFBundleDisplayName = "Visit Log";
+			INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+			INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+			};
+			name = Release;
+		};
+		000000000000000000000014 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 00000000000000000000001A;
+			buildPhases = (000000000000000000000017, 000000000000000000000018, 000000000000000000000019);
+			dependencies = (00000000000000000000001D);
+			fileSystemSynchronizedGroups = (000000000000000000000015);
+			name = WorksWithoutSignalTests;
+			productName = WorksWithoutSignalTests;
+			productReference = 000000000000000000000016;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		000000000000000000000015 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = WorksWithoutSignalTests;
+			sourceTree = "<group>";
+		};
+		000000000000000000000016 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			path = WorksWithoutSignalTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		000000000000000000000017 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000018 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000019 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000001D = {
+			isa = PBXTargetDependency;
+			target = 00000000000000000000000A;
+		};
+		00000000000000000000001A = {
+			isa = XCConfigurationList;
+			buildConfigurations = (00000000000000000000001B, 00000000000000000000001C);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		00000000000000000000001B = {
+			isa = XCBuildConfiguration;
+			buildSettings = { GENERATE_INFOPLIST_FILE = YES;
+			PRODUCT_BUNDLE_IDENTIFIER = org.example.WorksWithoutSignalTests;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			CURRENT_PROJECT_VERSION = 1;
+			MARKETING_VERSION = 1.0;
+			TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WorksWithoutSignal.app/WorksWithoutSignal";
+			BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+			name = Debug;
+		};
+		00000000000000000000001C = {
+			isa = XCBuildConfiguration;
+			buildSettings = { GENERATE_INFOPLIST_FILE = YES;
+			PRODUCT_BUNDLE_IDENTIFIER = org.example.WorksWithoutSignalTests;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			CURRENT_PROJECT_VERSION = 1;
+			MARKETING_VERSION = 1.0;
+			TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WorksWithoutSignal.app/WorksWithoutSignal";
+			BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+			name = Release;
+		};
+		00000000000000000000001E = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000024;
+			buildPhases = (000000000000000000000021, 000000000000000000000022, 000000000000000000000023);
+			dependencies = (000000000000000000000027);
+			fileSystemSynchronizedGroups = (00000000000000000000001F);
+			name = WorksWithoutSignalUITests;
+			productName = WorksWithoutSignalUITests;
+			productReference = 000000000000000000000020;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		00000000000000000000001F = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = WorksWithoutSignalUITests;
+			sourceTree = "<group>";
+		};
+		000000000000000000000020 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			path = WorksWithoutSignalUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		000000000000000000000021 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000022 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000023 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000027 = {
+			isa = PBXTargetDependency;
+			target = 00000000000000000000000A;
+		};
+		000000000000000000000024 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (000000000000000000000025, 000000000000000000000026);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000025 = {
+			isa = XCBuildConfiguration;
+			buildSettings = { GENERATE_INFOPLIST_FILE = YES;
+			PRODUCT_BUNDLE_IDENTIFIER = org.example.WorksWithoutSignalUITests;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			CURRENT_PROJECT_VERSION = 1;
+			MARKETING_VERSION = 1.0;
+			TEST_TARGET_NAME = WorksWithoutSignal;
+			};
+			name = Debug;
+		};
+		000000000000000000000026 = {
+			isa = XCBuildConfiguration;
+			buildSettings = { GENERATE_INFOPLIST_FILE = YES;
+			PRODUCT_BUNDLE_IDENTIFIER = org.example.WorksWithoutSignalUITests;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			CURRENT_PROJECT_VERSION = 1;
+			MARKETING_VERSION = 1.0;
+			TEST_TARGET_NAME = WorksWithoutSignal;
+			};
+			name = Release;
+		};
+	};
+	rootObject = 000000000000000000000001;
+}
