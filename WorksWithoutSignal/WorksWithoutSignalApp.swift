@@ -4,8 +4,12 @@ import SwiftUI
 @main
 struct WorksWithoutSignalApp: App {
     private let store = Result {
-        let name = ProcessInfo.processInfo.environment["VISIT_TEST_STORE"] ?? "Visits"
-        return try ModelContainer(for: Visit.self, configurations: ModelConfiguration(name))
+        let environment = ProcessInfo.processInfo.environment
+        let testStore = environment["VISIT_TEST_STORE"]
+        // Hosted unit tests must not resume sync in the normal app store.
+        let unitTestHost = testStore == nil && environment["XCTestConfigurationFilePath"] != nil
+        let config = ModelConfiguration(testStore ?? "Visits", isStoredInMemoryOnly: unitTestHost)
+        return try ModelContainer(for: Visit.self, configurations: config)
     }
 
     var body: some Scene {

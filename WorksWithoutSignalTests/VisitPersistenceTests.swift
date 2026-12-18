@@ -4,6 +4,19 @@ import XCTest
 
 final class VisitPersistenceTests: XCTestCase {
     @MainActor
+    func testIncompleteFormDoesNotInsertVisit() throws {
+        let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        let store = try ModelContainer(for: Visit.self, configurations: config)
+        let form = VisitViewModel()
+        form.shop = "Example"
+        XCTAssertThrowsError(try form.save(in: store.mainContext))
+        form.outcome = .completed
+        form.shop = "   "
+        XCTAssertThrowsError(try form.save(in: store.mainContext))
+        XCTAssertEqual(try store.mainContext.fetchCount(FetchDescriptor<Visit>()), 0)
+    }
+
+    @MainActor
     func testVisitSurvivesReopeningDiskStore() throws {
         let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
