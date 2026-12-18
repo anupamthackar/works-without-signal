@@ -90,6 +90,13 @@ struct TodaysVisitsView: View {
             if let note = visit.note {
                 Text(note).foregroundStyle(.secondary)
             }
+            if let data = visit.photo, let image = UIImage(data: data) {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxHeight: 180)
+                    .accessibilityLabel("Shop-front photo for \(visit.shopName)")
+            }
             HStack {
                 SyncBadge(state: visit.state)
                 if visit.state == .failed {

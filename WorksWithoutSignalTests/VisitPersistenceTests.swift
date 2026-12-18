@@ -1,5 +1,6 @@
 import SwiftData
 import XCTest
+import UIKit
 @testable import WorksWithoutSignal
 
 final class VisitPersistenceTests: XCTestCase {
@@ -17,6 +18,19 @@ final class VisitPersistenceTests: XCTestCase {
     }
 
     @MainActor
+    func testPhotoAndNoteAreOptional() throws {
+        let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        let store = try ModelContainer(for: Visit.self, configurations: config)
+        let form = VisitViewModel()
+        form.shop = "Example"
+        form.outcome = .completed
+        try form.save(in: store.mainContext)
+        let visit = try XCTUnwrap(store.mainContext.fetch(FetchDescriptor<Visit>()).first)
+        XCTAssertNil(visit.photo)
+        XCTAssertNil(visit.note)
+    }
+
+    @MainActor
     func testVisitSurvivesReopeningDiskStore() throws {
         let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -27,6 +41,13 @@ final class VisitPersistenceTests: XCTestCase {
             return try ModelContainer(for: Visit.self, configurations: config)
         }
 
+        let original = UIGraphicsImageRenderer(size: CGSize(width: 800, height: 300)).pngData { renderer in
+            UIColor.blue.setFill()
+            renderer.fill(CGRect(x: 0, y: 0, width: 800, height: 300))
+        }
+        let photo = try XCTUnwrap(ShopPhoto.jpeg(from: original))
+        XCTAssertLessThanOrEqual(try XCTUnwrap(UIImage(data: photo)?.size.width), 1200)
+        XCTAssertNil(ShopPhoto.jpeg(from: Data([1, 2, 3])))
         let id: UUID
         let retry = Date(timeIntervalSince1970: 2_000_000_000)
         do {
@@ -34,6 +55,7 @@ final class VisitPersistenceTests: XCTestCase {
             let form = VisitViewModel()
             form.shop = "  Example Shop  "
             form.outcome = .closed
+            form.photo = photo
             form.note = "Back tomorrow"
             try form.save(in: store.mainContext)
             let visit = try XCTUnwrap(store.mainContext.fetch(FetchDescriptor<Visit>()).first)
@@ -50,6 +72,7 @@ final class VisitPersistenceTests: XCTestCase {
         XCTAssertEqual(visits.count, 1)
         let visit = try XCTUnwrap(visits.first)
         XCTAssertEqual(visit.id, id)
+        XCTAssertEqual(visit.photo, photo)
         XCTAssertEqual(visit.shopName, "Example Shop")
         XCTAssertEqual(visit.outcome, .closed)
         XCTAssertEqual(visit.note, "Back tomorrow")

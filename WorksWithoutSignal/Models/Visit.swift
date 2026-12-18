@@ -20,6 +20,7 @@ final class Visit {
     var shopName: String
     var outcome: Outcome
     var note: String?
+    @Attribute(.externalStorage) var photo: Data?
     var createdAt: Date
     var state: SyncState
     var attemptCount: Int
