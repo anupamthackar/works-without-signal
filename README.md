@@ -1,65 +1,72 @@
 # Works Without Signal: Offline iOS Visit Logger
 
-## Run and test
+**Visit Log** saves shop visits on the phone. Close the app during a failed sync and the visit is still there when you return.
 
-Use a Mac with full Xcode 16 or newer selected in Command Line Tools and an available iPhone Simulator running iOS 17 or later. From the repository root, run each command separately.
+## 1. Run the app
+
+Use a Mac with Xcode 16 or later and an iPhone Simulator running iOS 17 or later. Open Xcode once to finish setup. If needed, install an iOS runtime in **Xcode → Settings → Components**.
+
+Open Terminal and run these commands.
 
 ```sh
+git clone https://github.com/anupamthackar/works-without-signal.git
+cd works-without-signal
 make run
 ```
 
-This builds, boots an iPhone, installs **Visit Log** and launches it. If DeviceHub opens to its device list, select the booted iPhone. No account, network connection, or server is needed once Xcode and the runtime are installed.
+The first build can take a few minutes. Look for **Today’s Visits** on the Simulator. If DeviceHub opens to a list, select the iPhone identified in Terminal. No account, API key, server or third-party packages are required.
+
+Already in the project folder? Just run `make run`. Alternatively, open `WorksWithoutSignal.xcodeproj`, choose the **WorksWithoutSignal** scheme and an iPhone Simulator, then press **⌘R**.
+
+## 2. Try a failed sync
+
+[Watch the 21-second Simulator demo](Docs/visit-log.mp4) · A photo survives a failed sync and relaunch. The app retries automatically. Idle time is trimmed.
+
+You can leave Wi-Fi on. The local stub deliberately fails each visit’s first attempt. **Failed** refers to sync. The visit is already on disk.
+
+1. Tap **Log Visit**. Enter “Sample Florist” and select **Follow-up Needed**. Only the shop name and outcome are required.
+2. Optionally add a note or use **Add Photo** to select an image stored on the device. Tap **Save**. The visit appears at the top of the list with **Failed** and **Retry Now**.
+3. Swipe Visit Log away in the app switcher, then reopen it from the Home Screen. The same visit and any attachments should still be there.
+4. If **Failed** is still visible, tap **Retry Now** to sync immediately. If 15 seconds have passed, the app retries on launch and the badge changes to **Synced** on its own.
+5. Save another visit without a photo or note. Leave the app open for 20 seconds. This time it should reach **Synced** without a tap.
+
+## 3. Run the tests
 
 ```sh
 make test
 ```
 
-This runs the unit and Simulator UI tests. The UI tests use separate disk stores with fictional visits. Run `make run` again to return to your normal store.
+Look for **TEST SUCCEEDED**. UI tests use separate stores. Run `make run` again to return to your visits.
 
-Both commands choose the last available iPhone in `xcrun simctl list devices available`. To choose another device, pass its identifier as `DEVICE`, for example `make run DEVICE=YOUR_UDID`. You can also open `WorksWithoutSignal.xcodeproj` and select the shared WorksWithoutSignal scheme.
+- **8 unit tests** cover form validation, optional fields, reopening a disk store with a photo, retry timing, overlapping requests and interrupted work from yesterday.
+- **3 UI tests** check automatic retry, manual retry and recovery after relaunch separately. Xcode saves screenshots in the test result.
 
-## Try the failure and recovery
+**Verified locally** on an iPhone 18 Pro Simulator with iOS 27.3 and Xcode 27.3. Both `make run` and `make test` passed with the device selected via `DEVICE`. All 11 tests passed. The deployment target is iOS 17, which was not tested.
 
-[Watch the 17-second Simulator recording](Docs/visit-log.mp4) of a save, failed sync, relaunch and manual retry. This sync demo predates the optional photo controls.
+<details>
+<summary>Choose a Simulator or start with an empty list</summary>
 
-1. Tap **Log Visit**, enter “Example Market”, select **Shop Closed**, add an optional note and tap **Save**.
-2. The visit appears in **Today’s Visits**. The local stub fails each visit’s first attempt, so **Syncing** changes to **Failed** even with Wi-Fi on.
-3. Close the app from the app switcher and reopen **Visit Log** from the Home Screen within 15 seconds. The same visit is still there. Tap **Retry Now** to see **Synced**. If the delay has already elapsed, the app retries on launch.
-4. Log a second visit and leave the app open. Without tapping anything, watch **Failed** change to **Synced** after about 16 seconds.
+Both commands default to the last available iPhone listed by `xcrun simctl list devices available`. Copy a device identifier and replace `YOUR_UDID` below to choose another.
 
-## Optional shop-front photo
+```sh
+make run DEVICE=YOUR_UDID
+make test DEVICE=YOUR_UDID
+```
 
-**Shop name** and **Outcome** are required. Both the note and photo are optional. In **Log Visit**, tap **Add Photo** to choose one image from Photos. You can preview, replace or remove it before saving. For offline use, choose an image already on the device.
+For a clean demo, use an unused Simulator. To reset an existing one, delete **Visit Log** from that Simulator’s Home Screen and rerun the app on the same device. **Deleting the app permanently removes its local visits and photo copies.**
 
-The app saves a local JPEG up to 1,200 pixels on the longest side. It appears with the visit in **Today’s Visits** and stays available after relaunch. Sync is simulated and no photo is uploaded.
+</details>
 
 ## How it works
 
-The SwiftUI form’s view model validates the shop and outcome and explicitly saves a pending visit to disk with SwiftData. After a successful save, the form closes and the app checks the queue. If saving fails, the form retains the entries. The list shows the current local calendar day, newest first.
+[VisitViewModel](WorksWithoutSignal/ViewModels/VisitViewModel.swift) saves the form to SwiftData before dismissing it. A failed save keeps the form intact. Optional photos are local JPEGs up to 1,200 pixels on the longest side.
 
-The visit doubles as its own queue entry. `SyncService` saves the attempt count and **Syncing** state before awaiting the injected endpoint. A set of in-flight UUIDs prevents duplicate requests. A **Syncing** visit without a live request can be retried after an interruption.
+Each [Visit](WorksWithoutSignal/Models/Visit.swift) doubles as a queue entry. [SyncService](WorksWithoutSignal/Sync/SyncService.swift) saves the attempt count and state before sending. It tracks active UUIDs to prevent overlapping requests and recovers interrupted work on launch.
 
-Failures keep the visit and store the next retry time. Delays start at 15 seconds, double to 30 and cap at 60. The active app schedules the earliest retry across all days and checks for due work on launch and foregrounding. **Retry Now** skips the wait. There is no background delivery guarantee and no retry while terminated.
+The list shows today’s visits, newest first. The queue spans all days. Retries wait 15, 30 and then at most 60 seconds while active. The app checks overdue work on foregrounding. Retries pause while the app is terminated.
 
-## Tests
+**Synced** means the stub accepted the attempt. Nothing is uploaded. A real endpoint should use the visit UUID as an idempotency key so a lost response can’t cause a duplicate.
 
-- A controlled clock checks automatic retry, the delay cap and immediate manual retry without sleeping. Additional cases cover overlapping triggers and recovery of an interrupted visit from yesterday.
-- Form validation rejects blank shop names and missing outcomes. Tests also save a visit without optional fields and reopen a temporary disk store to verify the photo, identity, contents, state, attempt count and deadline.
-- XCUITest drives the form, terminates and relaunches the app, taps **Retry Now**, and independently checks automatic recovery using the real timer. Screenshots are kept in the local Xcode test result.
+## What I’d improve next
 
-## Local verification
-
-The original sync demo was verified with Xcode 27.3 (27C47) on an iPhone 17 Simulator running iOS 27.3. Photo checks used a separate iPhone 17 Simulator running iOS 27.2.
-
-| Command | Observed result |
-| --- | --- |
-| `make run` | Passed. Built, installed and launched Visit Log. |
-| `make test` | Passed. Eight unit tests and two UI tests passed on iOS 27.2 with the photo feature, zero failures. |
-
-“Example Market” was **Failed** both before termination and after relaunch. **Retry Now** changed it to **Synced**. In a separate run, “Sample Corner” reached **Synced** automatically. A separate Simulator check selected a sample image, removed it, attached it again, and verified it after failed sync, relaunch and manual retry. This check requires a populated photo library and is outside the regular suite. The deployment target is iOS 17.0. iOS 17 itself was not tested.
-
-## Limits and next change
-
-This demo keeps all data on the device. **Synced** means the in-process stub accepted the attempt. The list and queue scan the local visits, which suits a small demo.
-
-I’d replace the stub with a real endpoint that uses the visit UUID as an idempotency key. If the server saves a visit but its reply is lost, the next attempt can return the existing record without creating a duplicate.
+During manual testing, I tapped **Retry Now** because I couldn’t tell the app would retry automatically. I’d show **Saved on this device · Retrying in 15s** with a countdown beside the button. That way, an agent knows it’s safe to move on to the next shop.
