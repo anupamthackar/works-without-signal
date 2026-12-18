@@ -2,14 +2,19 @@ import XCTest
 
 @MainActor
 final class VisitFlowTests: XCTestCase {
-    func testRelaunchAndManualRetry() {
+    func testFailedVisitSurvivesRelaunch() {
         let app = logVisit("Example Market")
         capture(app, "Failed before termination")
         app.terminate()
         app.launch()
         XCTAssertTrue(app.staticTexts["Example Market"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Failed"].exists)
         capture(app, "Same visit after relaunch")
+        // A slow launch can cross the retry deadline before the first UI assertion.
+        XCTAssertTrue(app.staticTexts["Synced"].waitForExistence(timeout: 25))
+    }
+
+    func testManualRetry() {
+        let app = logVisit("Sample Florist")
         app.buttons["Retry Now"].tap()
         XCTAssertTrue(app.staticTexts["Synced"].waitForExistence(timeout: 5))
         capture(app, "Synced after manual retry")
